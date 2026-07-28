@@ -1,0 +1,600 @@
+/*
+  style.css
+  ---------
+  Identidade: lanchonete de bairro com apresentação profissional.
+  Fundo escuro (carvão), acento dourado e vermelho-tijolo, papel creme no ticket.
+*/
+
+:root {
+  --carvao: #15120e;
+  --carvao-painel: #1e1912;
+  --carvao-painel-alt: #241e15;
+  --carvao-borda: #362d1d;
+  --dourado: #d9a441;
+  --dourado-escuro: #b3822f;
+  --tijolo: #a83a2c;
+  --tijolo-escuro: #8f2f23;
+  --papel: #f6efe0;
+  --papel-linha: #e3d6b7;
+  --texto-claro: #f6efe0;
+  --texto-suave: #b3a488;
+  --texto-mudo: #8a7c62;
+
+  --fonte-display: "Oswald", "Arial Narrow", sans-serif;
+  --fonte-corpo: "Work Sans", system-ui, sans-serif;
+  --fonte-ticket: "Space Mono", "Courier New", monospace;
+
+  --raio: 0.55rem;
+  --largura-maxima: 76rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--carvao);
+  color: var(--texto-claro);
+  font-family: var(--fonte-corpo);
+  line-height: 1.55;
+}
+
+h1, h2, h3 {
+  font-family: var(--fonte-display);
+}
+
+a {
+  color: inherit;
+}
+
+/* ---------- Cabeçalho / navegação ---------- */
+
+.cabecalho {
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(217, 164, 65, 0.10), transparent 55%),
+    var(--carvao);
+  border-bottom: 1px solid var(--carvao-borda);
+}
+
+.nav {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+.marca__selo {
+  display: flex;
+  color: var(--dourado);
+}
+
+.marca__nome {
+  font-family: var(--fonte-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--texto-claro);
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.nav__links a {
+  text-decoration: none;
+  color: var(--texto-suave);
+  transition: color 0.15s ease;
+}
+
+.nav__links a:hover,
+.nav__links a:focus-visible {
+  color: var(--dourado);
+}
+
+.nav__cta {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--dourado);
+  border-radius: 999px;
+  color: var(--dourado) !important;
+}
+
+.nav__cta:hover,
+.nav__cta:focus-visible {
+  background: var(--dourado);
+  color: var(--carvao) !important;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 3.25rem;
+}
+
+.hero__eyebrow {
+  margin: 0 0 0.8rem;
+  font-family: var(--fonte-ticket);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dourado);
+}
+
+.hero__titulo {
+  margin: 0 0 1rem;
+  font-weight: 600;
+  font-size: clamp(2rem, 4.5vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: 0.005em;
+  color: var(--texto-claro);
+  max-width: 34rem;
+}
+
+.hero__texto {
+  margin: 0 0 1.5rem;
+  max-width: 32rem;
+  color: var(--texto-suave);
+  font-size: 1.02rem;
+}
+
+.hero__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.badge {
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: var(--carvao-painel);
+  border: 1px solid var(--carvao-borda);
+  color: var(--texto-suave);
+}
+
+/* ---------- Layout principal ---------- */
+
+.grid-principal {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 2.75rem 1.5rem 3.5rem;
+  display: grid;
+  gap: 2.5rem;
+}
+
+.conteudo {
+  display: grid;
+  gap: 3rem;
+  min-width: 0;
+}
+
+.secao__cabecalho {
+  margin-bottom: 1.3rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--carvao-borda);
+}
+
+.secao__eyebrow {
+  display: block;
+  font-family: var(--fonte-ticket);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dourado);
+  margin-bottom: 0.4rem;
+}
+
+.secao__cabecalho h2 {
+  font-weight: 600;
+  font-size: 1.65rem;
+  margin: 0 0 0.3rem;
+  color: var(--texto-claro);
+}
+
+.secao__cabecalho p {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.grade-cardapio {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1.1rem;
+}
+
+/* ---------- Cards do cardápio ---------- */
+
+.card-item {
+  background: var(--carvao-painel);
+  border: 1px solid var(--carvao-borda);
+  border-top: 2px solid var(--dourado-escuro);
+  border-radius: var(--raio);
+  padding: 1.2rem 1.3rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+
+.card-item:hover {
+  border-color: var(--dourado-escuro);
+  background: var(--carvao-painel-alt);
+  transform: translateY(-2px);
+}
+
+.card-item__topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.card-item__topo h3 {
+  margin: 0;
+  font-family: var(--fonte-corpo);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--texto-claro);
+}
+
+.card-item__preco {
+  font-family: var(--fonte-ticket);
+  color: var(--dourado);
+  font-weight: 700;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+.card-item__desc {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.86rem;
+  flex-grow: 1;
+}
+
+.card-item__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+
+.card-item__campo select {
+  background: var(--carvao);
+  color: var(--texto-claro);
+  border: 1px solid var(--carvao-borda);
+  border-radius: 0.4rem;
+  padding: 0.5rem 0.6rem;
+  font-family: var(--fonte-corpo);
+  font-size: 0.9rem;
+}
+
+.botao-add {
+  margin-top: 0.15rem;
+  background: transparent;
+  border: 1.5px solid var(--dourado);
+  color: var(--dourado);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.botao-add:hover,
+.botao-add:focus-visible {
+  background: var(--dourado);
+  color: var(--carvao);
+}
+
+.botao-add:focus-visible {
+  outline: 2px solid var(--texto-claro);
+  outline-offset: 2px;
+}
+
+/* ---------- Ticket (carrinho) ---------- */
+
+.ticket {
+  min-width: 0;
+}
+
+.ticket__papel {
+  background: var(--papel);
+  color: #2a2115;
+  border-radius: var(--raio);
+  padding: 1.6rem 1.6rem 1.8rem;
+  position: relative;
+  box-shadow: 0 1.4rem 3rem rgba(0, 0, 0, 0.4);
+}
+
+.ticket__cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #2a2115;
+}
+
+.ticket__eyebrow {
+  display: block;
+  font-family: var(--fonte-ticket);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6b5d3f;
+  margin-bottom: 0.2rem;
+}
+
+.ticket__cabecalho h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.ticket__contador {
+  font-family: var(--fonte-ticket);
+  font-size: 0.78rem;
+  color: #6b5d3f;
+  white-space: nowrap;
+}
+
+.ticket-itens {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ticket-linha {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px dashed var(--papel-linha);
+  font-family: var(--fonte-ticket);
+  font-size: 0.82rem;
+}
+
+.ticket-linha__info {
+  display: flex;
+  flex-direction: column;
+}
+
+.ticket-linha__nome {
+  font-weight: 700;
+}
+
+.ticket-linha__detalhe {
+  color: #6b5d3f;
+  font-size: 0.75rem;
+}
+
+.ticket-linha__controles {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.botao-qtd {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 1px solid #6b5d3f;
+  background: transparent;
+  color: #2a2115;
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.botao-qtd:hover,
+.botao-qtd:focus-visible {
+  background: var(--tijolo);
+  border-color: var(--tijolo);
+  color: var(--papel);
+}
+
+.ticket-linha__qtd {
+  min-width: 1rem;
+  text-align: center;
+}
+
+.ticket-linha__subtotal {
+  font-weight: 700;
+  text-align: right;
+}
+
+.ticket__vazio {
+  margin: 1.1rem 0 0;
+  font-size: 0.85rem;
+  color: #6b5d3f;
+  font-style: italic;
+}
+
+.ticket__linha-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 2px solid #2a2115;
+  font-family: var(--fonte-ticket);
+  font-size: 1.1rem;
+}
+
+.ticket__separador {
+  border: none;
+  border-top: 1px dashed var(--papel-linha);
+  margin: 1.3rem 0;
+}
+
+.ticket-form {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.ticket-form__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #4a3d26;
+}
+
+.ticket-form__campo input,
+.ticket-form__campo select {
+  font-family: var(--fonte-corpo);
+  font-size: 0.9rem;
+  font-weight: 400;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--papel-linha);
+  border-radius: 0.4rem;
+  background: #fffdf8;
+  color: #2a2115;
+}
+
+.ticket-form__campo input:focus-visible,
+.ticket-form__campo select:focus-visible {
+  outline: 2px solid var(--tijolo);
+  outline-offset: 1px;
+}
+
+.ticket-form__opcoes {
+  border: 1px solid var(--papel-linha);
+  border-radius: 0.4rem;
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  gap: 1.2rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.ticket-form__opcoes legend {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b5d3f;
+  padding: 0 0.3rem;
+}
+
+.botao-finalizar {
+  width: 100%;
+  margin-top: 1.4rem;
+  padding: 0.9rem;
+  background: var(--tijolo);
+  color: var(--papel);
+  border: none;
+  border-radius: 0.45rem;
+  font-family: var(--fonte-display);
+  font-weight: 600;
+  font-size: 1.02rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.botao-finalizar:hover:not(:disabled),
+.botao-finalizar:focus-visible {
+  background: var(--tijolo-escuro);
+}
+
+.botao-finalizar:disabled {
+  background: #a89a80;
+  cursor: not-allowed;
+}
+
+.botao-finalizar:focus-visible {
+  outline: 2px solid var(--carvao);
+  outline-offset: 2px;
+}
+
+/* ---------- Rodapé ---------- */
+
+.rodape {
+  border-top: 1px solid var(--carvao-borda);
+  background: var(--carvao-painel);
+}
+
+.rodape__conteudo {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 2.4rem 1.5rem 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.5rem;
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+}
+
+.rodape__conteudo p {
+  margin: 0.25rem 0 0;
+}
+
+.marca__nome--rodape {
+  font-size: 1.05rem;
+}
+
+.rodape__titulo {
+  margin: 0 !important;
+  font-weight: 600;
+  color: var(--texto-claro);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.rodape__copy {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 1rem 1.5rem 1.5rem;
+  font-size: 0.78rem;
+  color: var(--texto-mudo);
+  border-top: 1px solid var(--carvao-borda);
+}
+
+/* ---------- Layout maior: cardápio e ticket lado a lado ---------- */
+
+@media (min-width: 62rem) {
+  .grid-principal {
+    grid-template-columns: 1fr 22rem;
+    align-items: start;
+  }
+
+  .ticket {
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
+/* ---------- Acessibilidade ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

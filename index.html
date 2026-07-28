@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mundo do Hambúrguer — Peça o seu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="pagina">
+
+    <header class="cabecalho">
+      <nav class="nav">
+        <a class="marca" href="#topo">
+          <span class="marca__selo" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 20c0-8 7.2-14 16-14s16 6 16 14H8Z" fill="currentColor"/>
+              <rect x="7" y="22" width="34" height="4.5" rx="2.25" fill="currentColor"/>
+              <rect x="7" y="29" width="34" height="4" rx="2" fill="currentColor" opacity="0.55"/>
+              <rect x="7" y="35.5" width="34" height="5" rx="2.5" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="marca__nome">Mundo do Hambúrguer</span>
+        </a>
+        <div class="nav__links">
+          <a href="#lanches">Lanches</a>
+          <a href="#bebidas">Bebidas</a>
+          <a href="#pedido" class="nav__cta">Meu pedido</a>
+        </div>
+      </nav>
+
+      <div class="hero" id="topo">
+        <p class="hero__eyebrow">Cardápio digital · Peça sem sair de casa</p>
+        <h1 class="hero__titulo">Hambúrguer de verdade,<br />pedido do seu jeito.</h1>
+        <p class="hero__texto">
+          Escolha os lanches e bebidas, monte seu pedido no ticket ao lado
+          e envie direto pelo WhatsApp — sem fila, sem complicação.
+        </p>
+        <div class="hero__badges">
+          <span class="badge">🍔 Feito na chapa</span>
+          <span class="badge">🛵 Entrega ou retirada</span>
+          <span class="badge">💳 Dinheiro, cartão ou Pix</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid-principal">
+      <main class="conteudo">
+
+        <section class="secao" id="lanches" aria-labelledby="titulo-lanches">
+          <div class="secao__cabecalho">
+            <span class="secao__eyebrow">Cardápio</span>
+            <h2 id="titulo-lanches">Lanches</h2>
+            <p>Todos saem na chapa, no ponto, com pão tostado na hora.</p>
+          </div>
+          <div class="grade-cardapio" id="lista-lanches"></div>
+        </section>
+
+        <section class="secao" id="bebidas" aria-labelledby="titulo-bebidas">
+          <div class="secao__cabecalho">
+            <span class="secao__eyebrow">Para acompanhar</span>
+            <h2 id="titulo-bebidas">Bebidas</h2>
+            <p>Geladas, do jeito que tem que ser.</p>
+          </div>
+          <div class="grade-cardapio" id="lista-bebidas"></div>
+        </section>
+
+      </main>
+
+      <aside class="ticket" id="pedido" aria-labelledby="titulo-ticket">
+        <div class="ticket__papel">
+          <div class="ticket__cabecalho">
+            <div>
+              <span class="ticket__eyebrow">Seu pedido</span>
+              <h2 id="titulo-ticket">Ticket</h2>
+            </div>
+            <span class="ticket__contador"><span id="contador-itens">0</span> itens</span>
+          </div>
+
+          <ul class="ticket-itens" id="ticket-itens"></ul>
+          <p class="ticket__vazio" id="ticket-vazio">Seu pedido está vazio. Adicione algo do cardápio ao lado.</p>
+
+          <div class="ticket__linha-total">
+            <span>Total</span>
+            <strong id="ticket-total">R$ 0,00</strong>
+          </div>
+
+          <hr class="ticket__separador" />
+
+          <form class="ticket-form" id="ticket-form">
+            <label class="ticket-form__campo">
+              Nome
+              <input type="text" id="campo-nome" placeholder="Seu nome" autocomplete="name" />
+            </label>
+
+            <label class="ticket-form__campo">
+              Telefone
+              <input type="tel" id="campo-telefone" placeholder="(32) 9 9999-9999" autocomplete="tel" />
+            </label>
+
+            <fieldset class="ticket-form__opcoes">
+              <legend>Entrega</legend>
+              <label>
+                <input type="radio" name="tipo-entrega" value="retirada" checked />
+                Retirar no balcão
+              </label>
+              <label>
+                <input type="radio" name="tipo-entrega" value="entrega" />
+                Entrega
+              </label>
+            </fieldset>
+
+            <label class="ticket-form__campo" id="campo-endereco" hidden>
+              Endereço
+              <input type="text" id="campo-endereco-texto" placeholder="Rua, número, bairro" autocomplete="street-address" />
+            </label>
+
+            <label class="ticket-form__campo">
+              Pagamento
+              <select id="campo-pagamento">
+                <option value="Dinheiro">Dinheiro</option>
+                <option value="Cartão na entrega">Cartão na entrega</option>
+                <option value="Pix">Pix</option>
+              </select>
+            </label>
+          </form>
+
+          <button class="botao-finalizar" id="botao-finalizar" type="button" disabled>
+            Enviar pedido pelo WhatsApp
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="rodape">
+      <div class="rodape__conteudo">
+        <div>
+          <span class="marca__nome marca__nome--rodape">Mundo do Hambúrguer</span>
+          <p>Rua Exemplo, 123 — Bairro, Juiz de Fora/MG</p>
+        </div>
+        <div>
+          <p class="rodape__titulo">Horário</p>
+          <p>Ter. a Dom., 18h às 23h</p>
+        </div>
+        <div>
+          <p class="rodape__titulo">Contato</p>
+          <p>(32) 9 9999-9999</p>
+        </div>
+      </div>
+      <p class="rodape__copy">© 2026 Mundo do Hambúrguer. Todos os direitos reservados.</p>
+    </footer>
+
+  </div>
+
+  <script src="js/cardapio.js"></script>
+  <script src="js/carrinho.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
